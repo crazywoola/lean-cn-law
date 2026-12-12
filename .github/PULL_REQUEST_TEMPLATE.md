@@ -2,6 +2,10 @@
 请简要说明本 PR 的目标、涉及的法规章节或基建范围，以及对应的 [GitHub Projects 看板](https://github.com/orgs/lean-cn-law/projects/1) 或关联 Issue（如有）。
 Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibration, or tooling update) and link the tracking Project item or Issue if applicable.
 
+- 认领记录、关联任务与前置 PR（如有） / Claim, task and dependencies:
+- 本次覆盖与排除范围 / In and out of scope:
+- 验收例、复现命令与待核边界 / Acceptance cases, reproduction and open questions:
+
 ## PR 类型 / PR Category
 - [ ] 新增法规 / 司法解释语料骨架（Corpus & Skeleton）
 - [ ] Lean 4 语义建模与全称定理证明（Batched Formal Semantics & Proofs）
@@ -27,11 +31,17 @@ Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibrat
 
 ---
 
-## 独立三维审查收敛区 / Independent 3-Track Audit (`VERDICT: CONVERGED`)
-> 由一名**未参与撰写**的独立审查者完成只读审查后填写或于 PR 评论区留档（详见 `docs/maintainer-playbook.md`）。
+## 独立三维审查 / Independent review
 
-- **Reviewed Commit SHA**: `<!-- fill reviewed HEAD SHA -->`
-- **Track 1 — Statutory Fidelity & Doctrinal Honesty**: `PASS / CHANGES_REQUIRED`
-- **Track 2 — Pure-Kernel & Engineering Purity**: `PASS / CHANGES_REQUIRED`
-- **Track 3 — Bilingual Editorial & UX Hygiene**: `PASS / CHANGES_REQUIRED`
-- **Final Verdict**: `VERDICT: CONVERGED` <!-- or VERDICT: CHANGES_REQUIRED -->
+由一名未参与撰写的审查者在 Review 中记录所审提交 SHA、三维核查结果及结论。作者修订后请复核最新差异。详见[维护者手册](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/maintainer-playbook.md)。
+
+One independent reviewer records the reviewed SHA, all three checks and the verdict in a review. Recheck the latest changes after revisions. See the [playbook](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/maintainer-playbook.md).
+
+<!-- Copy into the independent review. Leave the verdict pending until the checks are complete.
+Reviewed commit SHA:
+1. Statutory fidelity and doctrinal scope:
+2. Formalization, engineering and verification:
+3. Bilingual documentation and presentation:
+Findings, reproduction and follow-up:
+Verdict:
+-->

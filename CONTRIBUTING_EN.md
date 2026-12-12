@@ -24,13 +24,22 @@ If you want to formalize a statute, chapter, or practical calculation rule (idea
 ```text
 Please act as my technical collaborator to contribute to https://github.com/lean-cn-law/lean-cn-law (Human-in-the-Loop workflow: I provide legal interpretation and doctrinal review; you handle Lean 4 coding and automated checks).
 Clone/pull the latest main branch, read AGENTS.md, GOVERNANCE.md, CONTRIBUTING_EN.md, and docs/en/ROADMAP.md, and follow these steps:
-1. Check the GitHub Projects board to avoid duplicate work and propose a batched plan covering a coherent statute, chapter, or legal topic (do not open single-article micro-PRs or single-article claim Issues).
+1. Check Project assignments, topic comments and open PRs for overlap and propose a batched plan covering a coherent statute, chapter, or legal topic (do not open single-article micro-PRs or single-article claim Issues).
 2. Before writing Lean code, present the verbatim statutory provisions, relevant judicial interpretations/regulations, and boundary cases in plain language so I can confirm the legal premises first.
 3. Follow zero-conflict topic-PR isolation: place Lean modules under CnLaw/Semantics/<Dept>/<Topic>/, sharded bilingual mappings under docs/mapping/<dept>/ and docs/en/mapping/<dept>/, and standalone domain notes under docs/topics/<dept>/ (and docs/en/topics/<dept>/). NEVER hand-edit global generated files (CnLaw.lean, CnLaw/AxiomAudit.lean, docs/{,en/}legal-mapping.md, docs/{,en/}STATUS.md, README*.md auto-synced blocks, or site/{,en/}research/phase-3.html). Only use public-domain official statutory texts—never copyrighted books or commercial databases.
 4. Keep all files UTF-8 (no BOM) with LF line endings, pass build_skeleton.py --check, sync_registry.py --check-topic, build_site.py --check-topic, sync_contributors.py --check, and verify.py locally, then summarize the results and help me open one focused topic PR.
 
 The statute or legal question I want to examine is: (add your idea here, or leave blank for recommendations)
 ```
+
+### From a topic to a reviewed PR
+
+1. **Check for overlap.** Search the [Project](https://github.com/orgs/lean-cn-law/projects/1), topic comments and [open PRs](https://github.com/lean-cn-law/lean-cn-law/pulls) by statute, version and article range. An empty Assignees field alone does not mean a topic is available.
+2. **Confirm the scope.** If you cannot edit the board, comment on the existing topic thread and ask a maintainer to record the assignment. If no thread exists, use the [coordination thread](https://github.com/lean-cn-law/lean-cn-law/issues/1600). For example, “I can check filing windows for articles 11–12, excluding rates. I will test the deadline and the following day. Does that overlap with anyone’s work?”
+3. **Hand off for review.** Link the claim and acceptance examples in your PR. For a stack, list the base PR and the outstanding examples. A maintainer can mark the topic complete once the linked PRs cover all agreed examples.
+4. **Review independently.** Choose a [ready PR](https://github.com/lean-cn-law/lean-cn-law/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse) you did not help write. Coordinate one lead reviewer in the thread. Record the reviewed SHA and all three checks in a review. Recheck revisions before recording convergence.
+
+**Evidence in public claims.** A lead needs a source and a reproducible scenario. A proof needs a theorem and its assumptions. A doctrinal review needs the applicable edition and a linked assessment, including any correction. A green build alone cannot establish a statutory defect.
 
 ### Quick Web Forms for Leads & Proposals
 

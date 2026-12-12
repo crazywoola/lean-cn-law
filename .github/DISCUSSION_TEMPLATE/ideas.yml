@@ -1,0 +1,29 @@
+title: "[提案 / Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        适用于法理、建模或工程方案。请先脱敏。认领现有专题请前往 [Projects](https://github.com/orgs/lean-cn-law/projects/1)。
+        Use this form for legal interpretations, modeling choices or engineering ideas. Remove identifying details. Claim existing work on the board.
+  - type: textarea
+    id: question
+    attributes:
+      label: "需要决定什么？ / What decision is needed?"
+      description: "谁会受到影响？目前的规则或流程是什么？ / Who is affected and what happens today?"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "依据与适用范围 / Sources and scope"
+      description: "附官方链接、版本、生效日和条款项，或相关代码、文档、已有讨论。 / Link the official text, edition, effective date and provisions, or relevant code, docs and prior discussions."
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "候选方案与验收例 / Alternatives and test case"
+      description: "给出一个能区分不同方案的脱敏例子，说明各自预期结果。 / Give a de-identified example and the expected outcome under each option."
+  - type: textarea
+    id: followup
+    attributes:
+      label: "后续跟踪 / Follow-up"
+      description: "可在达成共识后补充决定、理由与看板或决策记录链接。 / After discussion, add the decision, rationale and a link to the Project item or decision record."

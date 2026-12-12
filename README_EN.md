@@ -4,6 +4,8 @@
 
 [**Online Portal (EN)**](https://lean-cn-law.github.io/en/) | [**About Lean (Primer)**](https://lean-cn-law.github.io/en/docs/about-lean.html) | [**Phase-2 Public Report**](https://lean-cn-law.github.io/en/public/phase-2.html) | [**Phase-1 Public Report**](https://lean-cn-law.github.io/en/public/phase-1.html) | [**Research Reports**](https://lean-cn-law.github.io/en/research/index.html) | [**Roadmap**](https://lean-cn-law.github.io/en/docs/roadmap.html) | [**简体中文**](README.md)
 
+<img src="site/assets/community.svg" width="24" height="24" align="absmiddle" alt=""> **[Contribute](CONTRIBUTING_EN.md)**　[Review legal findings](https://github.com/lean-cn-law/lean-cn-law/issues/1599) · [Claim a topic](https://github.com/orgs/lean-cn-law/projects/1) · [Review a PR](https://github.com/lean-cn-law/lean-cn-law/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse) · [Discuss an idea](https://github.com/lean-cn-law/lean-cn-law/discussions/categories/ideas)
+
 [![CI](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/lean-cn-law/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.github.io/en/)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-181830.svg)](lean-toolchain)
@@ -95,7 +97,7 @@ Legal scholars, lawmakers, practitioners, and interested readers can contribute 
 2. **Contribute Batched Formalizations via an AI Assistant**: Copy and paste the prompt below to your AI assistant (e.g., Qwen Office / 千问办公, Workbuddy, Doubao, DeepSeek Harness, Claude Code, Codex, or Cursor)—if you already have a specific statute or legal insight in mind, just append it at the end:
 
 ```text
-Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone the repository and read AGENTS.md, CONTRIBUTING_EN.md, and docs/en/ROADMAP.md first. Check the GitHub Projects board to avoid duplicate claims, propose one high-value doctrinal review or batched statute/chapter formalization, confirm the legal reading and applicable judicial interpretations with me first, then place modules under CnLaw/Semantics/<Dept>/ and sharded mappings under docs/mapping/<dept>/ (without hand-editing global generated files), pass all --check-topic and verify.py checks, and open a focused topic PR.
+Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone the repository and read AGENTS.md, CONTRIBUTING_EN.md, and docs/en/ROADMAP.md first. Check the Project, topic comments and open PRs for overlap, propose one high-value doctrinal review or batched statute/chapter formalization, confirm the legal reading and applicable judicial interpretations with me first, then place modules under CnLaw/Semantics/<Dept>/ and sharded mappings under docs/mapping/<dept>/ (without hand-editing global generated files), pass all --check-topic and verify.py checks, and open a focused topic PR.
 ```
 
 3. **Join the Community WeChat Group (Legal Specialists & Maintainers Welcome)**: Community contributions are growing rapidly, and we warmly welcome legal scholars, practitioners, and open-source maintainers to join doctrinal review, PR audits, and Stage III pipeline work via the **Lean CN Law Community** WeChat group:

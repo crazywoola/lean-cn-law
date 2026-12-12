@@ -24,13 +24,22 @@
 ```text
 请作为我的技术协作者，帮我参与开源项目 https://github.com/lean-cn-law/lean-cn-law 的共建（Human-in-the-Loop 模式：我负责法学解读与司法解释把关，你负责 Lean 4 编码与自动化核验）。
 请先拉取最新 main 并阅读 AGENTS.md、GOVERNANCE.md、CONTRIBUTING.md 与 docs/ROADMAP.md，再按以下流程协助我：
-1. 查看 GitHub Projects 看板，帮我避开已认领或已在审的重复工作，提出一个按整部法律/整章/同一专题合批推进的方案（不要做零散单条微 PR，也不要开单条认领 Issue）；
+1. 对照 GitHub Projects 看板、专题评论和开放 PR，帮我避开已认领或已在审的重复工作，提出一个按整部法律/整章/同一专题合批推进的方案（不要做零散单条微 PR，也不要开单条认领 Issue）；
 2. 写代码前，先用通俗中文向我列出目标条文原文、关联司法解释/部门规章及拟检验的边界情形，等我以法律视角确认前提与口径后再动手；
 3. 严格遵守零冲突专题 PR 规范：将 Lean 语义模块放在 CnLaw/Semantics/<部门>/<专题>/，双语映射写入 docs/mapping/<部门>/ 与 docs/en/mapping/<部门>/，独立专题笔记放入 docs/topics/<部门>/；严禁手改 CnLaw.lean、CnLaw/AxiomAudit.lean、docs/{,en/}legal-mapping.md、docs/{,en/}STATUS.md、README*.md 自动同步区或 site/{,en/}research/phase-3.html；严禁提交受著作权保护的商业专著或数据库文件（仅使用公有领域官方原文）；
 4. 保持 UTF-8 无 BOM 与 LF 换行，在本地跑通 build_skeleton.py --check、sync_registry.py --check-topic、build_site.py --check-topic、sync_contributors.py --check 与 verify.py 后，向我汇报结果并协助提交一个聚焦的专题 PR。
 
 我这次想重点核验的法规或法学问题是：（在此写下您的想法，或留空由 AI 推荐）
 ```
+
+### 从认领到独立审查
+
+1. **先查重。** 按法规、版本和条款范围搜索[看板](https://github.com/orgs/lean-cn-law/projects/1)、专题评论和[开放 PR](https://github.com/lean-cn-law/lean-cn-law/pulls)。即使 Assignees 为空，也可能已有贡献者在评论中认领。
+2. **确认分工。** 没有看板写权限时，在已有专题帖下留言，请维护者登记。找不到对应帖子时，可到[协作总帖](https://github.com/lean-cn-law/lean-cn-law/issues/1600)协调。例如，“我想核对个税法第 11、12 条汇算窗口，不涉及税率。验收例为截止日和次日。是否与现有分工重叠？”
+3. **交付验收。** 在 PR 中关联认领记录和验收例。若拆成多个关联 PR，注明前置 PR 与尚未覆盖的验收例。维护者核对所有关联 PR 覆盖约定范围后，再将专题标为完成。
+4. **独立审查。** 在[就绪 PR](https://github.com/lean-cn-law/lean-cn-law/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse) 中选择未参与撰写的变更，在评论区协调一名主审。主审在审查意见中记录所审提交 SHA 和三维核查结果，作者修订后复核，再给出收敛结论。
+
+**公开结论的证据。** 待核线索附来源和可复现场景，模型证明附定理和假设，法学复核附适用版本与评议链接并说明纠偏结果。仅凭 CI 通过不能认定立法缺陷。
 
 ### 网页表单快速提交线索
 

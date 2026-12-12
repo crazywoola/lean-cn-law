@@ -4,6 +4,33 @@ This playbook guides repository maintainers and AI coding agents through PR tria
 
 ## 1. PR Intake & Triage Rules
 
+### Project handoff and label checks
+
+In [Project #1](https://github.com/orgs/lean-cn-law/projects/1), show Track, Department, Assignees and linked PRs together. Check the topic thread before assigning work. For contributors with read access, record the agreed scope and link their comment. If a task is in progress without an assignee, confirm ownership before offering it again.
+
+Suggested saved views for the existing board (no new status values required):
+
+| View | Filter | Next step |
+|---|---|---|
+| Available topics to confirm | `status:Todo no:assignees` | Check comments and open PRs for an existing claim. |
+| Ownership to confirm | `status:"In Progress" no:assignees` | Ask the contributor before assigning or reopening work. |
+| Doctrinal review | `track:"Legal Review" -status:Done` | Group by Department and link each assessment. |
+
+Use [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) for actionable reports, [Ideas](https://github.com/lean-cn-law/lean-cn-law/discussions/categories/ideas) for alternatives and [Q&A](https://github.com/lean-cn-law/lean-cn-law/discussions/categories/q-a) for help. Link decisions back to the original thread. Keep one lead reviewer per ready PR even when CODEOWNERS notifies several people.
+
+When changing Issue Forms or labels, compare the forms with a fresh export. This optional read-only check requires the GitHub CLI and PyYAML. A missing label produces a filename and exits with code 1. Invalid input exits with code 2.
+
+```sh
+python -m pip install PyYAML
+labels=$(mktemp) && (
+  trap 'rm -f "$labels"' EXIT
+  gh api repos/lean-cn-law/lean-cn-law/labels --paginate --jq '.[].name' > "$labels" &&
+    python scripts/check_issue_labels.py "$labels"
+)
+```
+
+### Triage checklist
+
 1. **Draft PR Policy**
    - Never merge, close, or silently take over a PR that is still marked `Draft`.
    - Leave concrete, actionable guidance in a single maintainer comment (e.g., splitting out illustrated public reports or eliminating global `maxRecDepth` overrides) and wait for the contributor to mark the PR `Ready for review`.

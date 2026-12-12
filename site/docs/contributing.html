@@ -70,12 +70,15 @@
 <p>如果您希望把整部法规、某一章条文或一套实务计算规则做成机器验证的 Lean 4 模型（非常适合律师团队研习或法学院课程作业），只需复制下方提示词发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek、Claude Code、Codex 或 Cursor），在末尾附注您的目标法规与法学理解即可——<strong>您负责法学把关，AI 负责批量编码、写测试与跑核验</strong>：</p>
 <pre><code>请作为我的技术协作者，帮我参与开源项目 https://github.com/lean-cn-law/lean-cn-law 的共建（Human-in-the-Loop 模式：我负责法学解读与司法解释把关，你负责 Lean 4 编码与自动化核验）。
 请先拉取最新 main 并阅读 AGENTS.md、GOVERNANCE.md、CONTRIBUTING.md 与 docs/ROADMAP.md，再按以下流程协助我：
-1. 查看 GitHub Projects 看板，帮我避开已认领或已在审的重复工作，提出一个按整部法律/整章/同一专题合批推进的方案（不要做零散单条微 PR，也不要开单条认领 Issue）；
+1. 对照 GitHub Projects 看板、专题评论和开放 PR，帮我避开已认领或已在审的重复工作，提出一个按整部法律/整章/同一专题合批推进的方案（不要做零散单条微 PR，也不要开单条认领 Issue）；
 2. 写代码前，先用通俗中文向我列出目标条文原文、关联司法解释/部门规章及拟检验的边界情形，等我以法律视角确认前提与口径后再动手；
 3. 严格遵守零冲突专题 PR 规范：将 Lean 语义模块放在 CnLaw/Semantics/&lt;部门&gt;/&lt;专题&gt;/，双语映射写入 docs/mapping/&lt;部门&gt;/ 与 docs/en/mapping/&lt;部门&gt;/，独立专题笔记放入 docs/topics/&lt;部门&gt;/；严禁手改 CnLaw.lean、CnLaw/AxiomAudit.lean、docs/{,en/}legal-mapping.md、docs/{,en/}STATUS.md、README*.md 自动同步区或 site/{,en/}research/phase-3.html；严禁提交受著作权保护的商业专著或数据库文件（仅使用公有领域官方原文）；
 4. 保持 UTF-8 无 BOM 与 LF 换行，在本地跑通 build_skeleton.py --check、sync_registry.py --check-topic、build_site.py --check-topic、sync_contributors.py --check 与 verify.py 后，向我汇报结果并协助提交一个聚焦的专题 PR。
 
 我这次想重点核验的法规或法学问题是：（在此写下您的想法，或留空由 AI 推荐）</code></pre>
+<h3>从认领到独立审查</h3>
+<ol><li><strong>先查重。</strong> 按法规、版本和条款范围搜索<a href="https://github.com/orgs/lean-cn-law/projects/1" target="_blank" rel="noopener">看板</a>、专题评论和<a href="https://github.com/lean-cn-law/lean-cn-law/pulls" target="_blank" rel="noopener">开放 PR</a>。即使 Assignees 为空，也可能已有贡献者在评论中认领。</li><li><strong>确认分工。</strong> 没有看板写权限时，在已有专题帖下留言，请维护者登记。找不到对应帖子时，可到<a href="https://github.com/lean-cn-law/lean-cn-law/issues/1600" target="_blank" rel="noopener">协作总帖</a>协调。例如，“我想核对个税法第 11、12 条汇算窗口，不涉及税率。验收例为截止日和次日。是否与现有分工重叠？”</li><li><strong>交付验收。</strong> 在 PR 中关联认领记录和验收例。若拆成多个关联 PR，注明前置 PR 与尚未覆盖的验收例。维护者核对所有关联 PR 覆盖约定范围后，再将专题标为完成。</li><li><strong>独立审查。</strong> 在<a href="https://github.com/lean-cn-law/lean-cn-law/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse" target="_blank" rel="noopener">就绪 PR</a> 中选择未参与撰写的变更，在评论区协调一名主审。主审在审查意见中记录所审提交 SHA 和三维核查结果，作者修订后复核，再给出收敛结论。</li></ol>
+<p><strong>公开结论的证据。</strong> 待核线索附来源和可复现场景，模型证明附定理和假设，法学复核附适用版本与评议链接并说明纠偏结果。仅凭 CI 通过不能认定立法缺陷。</p>
 <h3>网页表单快速提交线索</h3>
 <ul><li><strong>提交疑似法条漏洞或算例冲突</strong>：打开 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/new?template=defect_lead.yml" target="_blank" rel="noopener">「法律漏洞线索表单」</a>，写清<strong>条文原文 + 触发算例 + 实务影响 + 修改建议</strong>（真实案例务必脱敏）。</li><li><strong>对仓库既有结论作对抗复核</strong>：审阅 <a href="../research/phase-1.html#findings"><code>docs/findings-for-public.md</code></a> 与 <a href="../research/phase-1.html#amendments"><code>docs/amendment-proposals.md</code></a>，通过 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml" target="_blank" rel="noopener">「法学复核表单」</a> 指正误报或补充司法解释依据。</li><li><strong>提名整部法规或专题验证赛道</strong>：通过 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/new?template=statute_track.yml" target="_blank" rel="noopener">「法规与专题赛道表单」</a> 发起整部法规、跨省地方规则对照或司法解释专题。</li></ul>
 <hr>

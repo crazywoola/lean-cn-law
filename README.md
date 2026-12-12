@@ -4,6 +4,8 @@
 
 [**在线阅读门户**](https://lean-cn-law.github.io/) | [**认识 Lean（原理导读）**](https://lean-cn-law.github.io/docs/about-lean.html) | [**第二期公众报告**](https://lean-cn-law.github.io/public/phase-2.html) | [**第一期公众报告**](https://lean-cn-law.github.io/public/phase-1.html) | [**研究报告系列**](https://lean-cn-law.github.io/research/index.html) | [**演进路线图**](https://lean-cn-law.github.io/docs/roadmap.html) | [**English**](README_EN.md)
 
+<img src="site/assets/community.svg" width="24" height="24" align="absmiddle" alt=""> **[参与共建](CONTRIBUTING.md)**　[法学复核](https://github.com/lean-cn-law/lean-cn-law/issues/1599) · [认领专题](https://github.com/orgs/lean-cn-law/projects/1) · [独立审查](https://github.com/lean-cn-law/lean-cn-law/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse) · [讨论提案](https://github.com/lean-cn-law/lean-cn-law/discussions/categories/ideas)
+
 [![CI](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/lean-cn-law/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.github.io/)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-181830.svg)](lean-toolchain)
@@ -100,7 +102,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 直接复制下方提示词发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek Harness、Claude Code、Codex 或 Cursor）即可；如果您已有想补充的具体法规或法学判断，直接附在后面就行：
 
 ```text
-请帮我参与开源项目 https://github.com/lean-cn-law/lean-cn-law 的共建。请先拉取仓库并阅读 AGENTS.md、CONTRIBUTING.md 与 docs/ROADMAP.md，结合 GitHub Projects 看板避开重复认领，为我挑一个高价值、可落地的法学复核或同一法律/章节合批建模方向；先向我确认法条理解与配套司法解释，再将模块写入 CnLaw/Semantics/<部门>/、映射写入 docs/mapping/<部门>/（不要手改全仓自动生成文件），跑通全部 --check-topic 与 verify.py 核验后帮我提交聚焦的专题 PR。
+请帮我参与开源项目 https://github.com/lean-cn-law/lean-cn-law 的共建。请先拉取仓库并阅读 AGENTS.md、CONTRIBUTING.md 与 docs/ROADMAP.md，对照 GitHub Projects 看板、专题评论和开放 PR 排查重复认领，为我挑一个高价值、可落地的法学复核或同一法律/章节合批建模方向；先向我确认法条理解与配套司法解释，再将模块写入 CnLaw/Semantics/<部门>/、映射写入 docs/mapping/<部门>/（不要手改全仓自动生成文件），跑通全部 --check-topic 与 verify.py 核验后帮我提交聚焦的专题 PR。
 ```
 
 ### 方式三：加入微信交流群（诚邀法学专业人士与维护者）

@@ -4,6 +4,33 @@
 
 ## 一、PR 接收与分流规范
 
+### 看板交接与标签核对
+
+在[组织看板](https://github.com/orgs/lean-cn-law/projects/1)中一起查看 Track、Department、Assignees 和关联 PR。分配前查阅专题讨论。只有读权限的贡献者确认分工后，请代为登记范围并附上认领评论链接。进行中的任务若缺少负责人，先核实分工再开放认领。
+
+可在现有看板试用以下视图，无需增加状态值。
+
+| 视图 | 筛选条件 | 下一步 |
+|---|---|---|
+| 待确认可认领 | `status:Todo no:assignees` | 核对已有评论与开放 PR，防止重复认领。 |
+| 待确认负责人 | `status:"In Progress" no:assignees` | 与贡献者核实后再指派或重新开放。 |
+| 法学复核 | `track:"Legal Review" -status:Done` | 按 Department 分组并回链复核意见。 |
+
+用 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 跟踪可执行的问题，在 [Ideas](https://github.com/lean-cn-law/lean-cn-law/discussions/categories/ideas) 比较方案，在 [Q&A](https://github.com/lean-cn-law/lean-cn-law/discussions/categories/q-a) 答疑。结论回链原帖。即使 CODEOWNERS 通知了多人，也请为每个就绪 PR 协调一名主审。
+
+调整 Issue 表单或标签时，可用 GitHub CLI 和 PyYAML 做只读核对。发现缺失标签时列出文件名并以 1 退出，输入无效时以 2 退出。
+
+```sh
+python -m pip install PyYAML
+labels=$(mktemp) && (
+  trap 'rm -f "$labels"' EXIT
+  gh api repos/lean-cn-law/lean-cn-law/labels --paginate --jq '.[].name' > "$labels" &&
+    python scripts/check_issue_labels.py "$labels"
+)
+```
+
+### 分流清单
+
 1. **Draft PR 边界原则**
    - 严禁擅自合入、关闭或强行接管仍处于 `Draft` 状态的 PR。
    - 若发现规范偏差，应在 PR 评论区一次性给出具体、可执行的修订建议（例如拆分公众报告、消除全局 `maxRecDepth` 等），等待作者将其转为 `Ready for review` 后再启动审查与协同修订。
