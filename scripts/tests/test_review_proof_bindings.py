@@ -18,7 +18,7 @@ import review_proof_queue as explicit_queue
 import review_binding_impact as association
 import review_bindings
 import review_exchange as exchange
-from proof_version_fixtures import binding, fixture
+from proof_version_fixtures import FIXTURE_ROOT, binding, fixture
 
 
 class IntegrationTests(unittest.TestCase):
@@ -35,7 +35,7 @@ class IntegrationTests(unittest.TestCase):
             shutil.copyfile(review.ROOT/name, target)
         target = self.root/"CnLaw/Fixture.lean"
         target.parent.mkdir()
-        shutil.copyfile(Path(__file__).resolve().parents[2]/"tests/fixtures/review-proof/CnLaw/Fixture.lean", target)
+        shutil.copyfile(FIXTURE_ROOT / "CnLaw/Fixture.lean", target)
         primary = dict(registration="registered", law="cn_06_020", title="中华人民共和国社会保险法",
                        edition="2018-12-29", article=3, suffix=0, paragraph="1",
                        quotation="社会保险制度坚持广覆盖、保基本、多层次、可持续的方针，社会保险水平应当与经济社会发展水平相适应。")

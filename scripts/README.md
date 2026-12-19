@@ -13,6 +13,11 @@
 
 通用 Lean 元编程和编译后读数工具已放进 `CnLawNormVerify/` 下的显式工具模块，Python 编译并调用正式模块。历史 `norm_verify_witnesses.lean` 与判断回放 `judgments/` 属于既有审核证据，继续保留真实回归并分批迁出；新或改写的 scripts Lean 文件由增量门禁拒绝。不得把法律判断改名为工程辅助函数以绕过审阅。
 
+### 测试放在哪里
+
+- Python 回归测试放在 `scripts/tests/test_*.py`。本地运行 `python -m unittest discover -s scripts/tests`，CI 从同一目录分片。只核对语料时可加 `-p 'test_corpus_*.py'`。原来的四个 `scripts/test_*.py` 命令仍可用。
+- Python 数据夹具放在 `scripts/tests/fixtures/`。Lean 测试、回放与模拟源码统一放在仓库根目录的 `Tests/`，其中 `Tests/Fixtures/` 存放测试读取的合成源码。在大小写不敏感的文件系统上，另建 `tests/` 会与 `Tests/` 合并。
+
 ### Lean 工具模块一览
 
 - `CnLawNormVerify/Conformance.lean`：架构、法源、解释、明列覆盖及定理命题依赖的增量核验。

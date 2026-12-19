@@ -55,7 +55,7 @@ python3 scripts/build_review_proof.py --proof-evidence /outside/bindings.json --
 
 主项、辅助项、引用额外项分别检查证明根；不能用主证明根替缺根的补充文件背书。
 每个被声明的证明文件须真实存在、不是路径逃逸或符号链接，明确声明该公开定理，并与 Lean 环境返回的编译模块归属一致；import 或同名伪装文件不能替代归属。`CnLawNormVerify/ReviewProofOrigins.lean` 复用已构建模块，只额外启动一次 Lean 查询，不修改上游图提取器。
-测试夹具位于独立的 `tests/fixtures/review-proof/`，由测试显式读取；本功能不在 `scripts/` 下新增或改写 Lean 文件，不修改聚合注册或生成文件。采集入口从其自身代码检出定位上述查询程序，不要求被采集的旧公开检出也包含新增程序。
+测试夹具位于独立的 `Tests/Fixtures/review-proof/`，由测试显式读取；本功能不在 `scripts/` 下新增或改写 Lean 文件，不修改聚合注册或生成文件。采集入口从其自身代码检出定位上述查询程序，不要求被采集的旧公开检出也包含新增程序。
 采集信封仍兼容读取旧格式，但没有编译归属的旧信封不能得到 known，须重新采集，不能给旧图补签。
 未归属的证明文件、未解析根、缺图、缺绑定、候选歧义、缺解释及未完成登记均不能得到 known。
 `.pending` 是待登记，不是 `.registered`；非空法源键不足以证明已登记。

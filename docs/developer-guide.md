@@ -18,6 +18,8 @@ lean-cn-law/
 │   ├── Examples/           # 跨法条冲突、边界示例与演示模块
 │   └── AxiomAudit.lean     # 全量公开定理 #print axioms 审计文件（自动同步，专题 PR 勿手改）
 ├── CnLawNational/          # 独立 Lake 库：全国 300 部法律 Layer-1 骨架（S/）与 Layer-2 Norm IR（N/）
+├── CnLawNormVerify/        # 对照规范记录与语义模型，核验声明及其来源
+├── data/                   # 语义覆盖登记分片、定理地图数据、罚款区间和政府采购样例
 ├── scripts/
 │   ├── civil_source_specs.json # 民法典及民事司法解释官方来源、文号、版本与 SHA-256 锁定配置
 │   ├── civil_sources.py    # 民事司法解释规格加载与 fail-closed 完整性校验
@@ -32,13 +34,14 @@ lean-cn-law/
 │   ├── repo_rsi_digest.py  # 维护者协同治理体检（RSI）摘要与高信噪比 Issue/PR 标签分流引擎
 │   ├── board_repo_reconcile.py # 只读对账 Project #1 卡片与主干落地证据（提交祖先校验，仅建议看板下一步）
 │   ├── sync_contributors.py # 汇总提交、PR、Issue、评论、Discussion 及公开 Project #1 卡片的作者，刷新网站与双语 README 贡献者墙
-│   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
-│   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试（目录布局见 scripts/README.md，含 generation/、verification/、reporting/）
+│   ├── tests/              # Python 回归测试（含语料核验）与数据夹具，详见 scripts/README.md
+│   ├── test_*.py           # 兼容原有语料测试命令的入口
 │   ├── check_semantics_conformance.py # Semantics 架构、法源、版别与 scripts/**/*.lean 边界的增量门禁（驱动 CnLawNormVerify/Conformance.lean）
 │   ├── verify.py           # 核心核验套件（语料、测试、Lean 构建、CnLawNormVerify/Inventory.lean 清单与公理审计）
 │   └── verify_all.py       # 本地全量验收入口，复用 CI 核验阶段
-├── reports/                # 骨架审计统计 JSON（自动生成）
-├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
+├── Tests/                  # Lean 测试、判例回放和合成的 Lean 测试文件（Fixtures/）
+├── reports/                # 审计报告、复核材料和机器可读的索引
+├── results/                # 结构化发现、扫描结果及回放证据，格式见 results/SCHEMA.md
 ├── docs/                   # 中英双语研究文档、分片映射（mapping/）、专题笔记（topics/<dept>/）、开发者指南与维护者手册（含 docs/en/）
 ├── site/                   # 中英双语在线门户、assets/{app.js, contributors.json}、分期报告与科普页面
 ├── build/site/             # 由 --output-dir 生成的 Pages 发布目录，Git 忽略
@@ -77,9 +80,9 @@ python scripts/check_semantics_conformance.py --base "<base-ref>"
 
 `scripts/verify_all.py` 是全量验收入口，覆盖注册表、缺陷台账、站点、Z3 边界反例、贡献者墙、部门隔离冷构建、核心库、全国库，以及独立验证层与跨层 advisory 桥的公理审计。其中 `scripts/verify.py` 是核心核验套件，主要包括以下 8 项：
 1. 现行及历史语料整文件 SHA-256 核验（对比 `corpus/manifest.json`），逐一核对逐条语料目录中的所有文件；对 `fetch_corpus.SPECS` 中配置官方来源的文本，另行核对固定正文指纹及来源、版本元数据，并保留民事司法解释专项检查；
-2. `scripts/tests/` 单元测试套件；
+2. 从 `scripts/tests/` 统一发现 Python 测试，CI 将同一批测试分配给各个并行任务。
 3. `build_skeleton.py --check` 与 `sync_contributors.py --check`（离线同步一致性检查）；
-4. `scripts/test_*.py` 语料抓取回归测试；
+4. 回放劳动与排班草案，对照已保存的验证结果。
 5. 平衡词法注释与字符串剥离后的全量 Lean 源码扫描（断言零 `sorry` / `admit` / `native_decide` / 自定义 `axiom`）；
 6. 枚举 `CnLaw/` 下所有源码模块及根目录 `CnLaw.lean`、`Main.lean`，以显式 Lake 目标编译，避免未被根模块导入的文件漏检；
 7. 通过 `CnLawNormVerify.Inventory` 的原生解析器与编译后声明元数据，检查模块级 `set_option maxRecDepth`，并核对显式公开 `theorem`、有效的 `#print axioms` 清单及 `SEMANTIC_FAULTS`；再运行 `lake exe cnlaw-audit` 输出实务算例；

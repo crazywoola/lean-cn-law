@@ -18,6 +18,27 @@ spec.loader.exec_module(runner)
 
 
 class RegressionShardTests(unittest.TestCase):
+    def test_legacy_corpus_commands_are_covered_by_shard_discovery(self):
+        def ids(folder, pattern):
+            loader = unittest.TestLoader()
+            suite = loader.discover(str(ROOT / folder), pattern=pattern)
+            self.assertFalse(loader.errors, loader.errors)
+            return [case.id().removeprefix("scripts.tests.") for case in runner.cases(suite)]
+
+        commands = {
+            "test_article_order.py": "test_corpus_article_order.py",
+            "test_civil_code_complete.py": "test_corpus_civil_code_complete.py",
+            "test_contract_corpus.py": "test_corpus_contract.py",
+            "test_labor_corpus.py": "test_corpus_labor.py",
+        }
+        self.assertEqual({p.name for p in (ROOT / "scripts").glob("test_*.py")}, set(commands),
+                         "New tests belong under scripts/tests/ so CI can discover them.")
+        for command, module in commands.items():
+            with self.subTest(command=command):
+                current = ids("scripts/tests", module)
+                self.assertTrue(current)
+                self.assertCountEqual(ids("scripts", command), current)
+
     def test_partition_is_exhaustive_disjoint_and_keeps_order(self):
         tests = [unittest.FunctionTestCase(lambda: None, description=str(i)) for i in range(12)]
         # Give deterministic distinct test IDs, as in unittest discovery.

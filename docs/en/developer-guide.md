@@ -18,6 +18,8 @@ lean-cn-law/
 │   ├── Examples/           # Cross-provision conflict and boundary demonstration modules
 │   └── AxiomAudit.lean     # Exhaustive #print axioms audit file (auto-synced; do not hand-edit in topic PRs)
 ├── CnLawNational/          # Standalone Lake library: 300-statute Layer-1 skeletons (S/) and Layer-2 Norm IR (N/)
+├── CnLawNormVerify/        # Compares Norm records with semantic models and audits declarations
+├── data/                   # Coverage registrations, theorem map data, fine bands and procurement examples
 ├── scripts/
 │   ├── civil_source_specs.json # Pinned source metadata, document numbers, editions, and SHA-256 specs
 │   ├── civil_sources.py    # Fail-closed loader and integrity verifier for civil judicial interpretations
@@ -32,13 +34,14 @@ lean-cn-law/
 │   ├── repo_rsi_digest.py  # Maintainer & Lead governance telemetry digest (RSI) & high-signal Issue/PR label triage engine
 │   ├── board_repo_reconcile.py # Read-only audit of Project #1 cards against main-line commit ancestry (suggests the next board move only)
 │   ├── sync_contributors.py # Syncs commit, PR, Issue, comment, Discussion, and public Project #1 card authors to the site and READMEs
-│   ├── test_labor_corpus.py # Official extraction & partial-repeal regression tests
-│   ├── tests/              # Unit tests for court sources, contributor sync, and repository infrastructure (layout in scripts/README.md, including generation/, verification/, reporting/)
+│   ├── tests/              # Python regressions, including corpus checks, and data fixtures (see scripts/README.md)
+│   ├── test_*.py           # Compatibility entry points for the original corpus test commands
 │   ├── check_semantics_conformance.py # Incremental gate for Semantics architecture, editions, and scripts/**/*.lean boundary (invoking CnLawNormVerify/Conformance.lean)
 │   ├── verify.py           # Core suite for corpus checks, tests, Lean builds, CnLawNormVerify/Inventory.lean inventory, and axiom audits
 │   └── verify_all.py       # Full local verification using shared CI stages
-├── reports/                # Machine-generated skeleton audit JSON
-├── results/                # Structured findings tables aligned with lexifina/lean-us-law SCHEMA.md
+├── Tests/                  # Lean tests, judgment replays and synthetic Lean fixtures (Fixtures/)
+├── reports/                # Audit reports, review packets and machine-readable indexes
+├── results/                # Structured findings, scan outputs and replay evidence (see results/SCHEMA.md)
 ├── docs/                   # Bilingual research docs, sharded mappings (mapping/), topic notes (topics/<dept>/), developer guide, and maintainer playbook (including docs/en/)
 ├── site/                   # Bilingual online portal, assets/{app.js, contributors.json}, phase reports, and primer
 ├── build/site/             # Ignored Pages artifact, created with --output-dir
@@ -78,9 +81,9 @@ On `main`, install the same dependency and run `python scripts/verify_all.py --n
 
 `scripts/verify_all.py` runs full verification across registries, the defect ledger, the site, Z3 boundary witnesses, the contributor wall, isolated department cold builds, the core library, the national library, and the independent verification layer's axiom audit. The core suite, `scripts/verify.py`, includes the following eight checks.
 1. Verifies whole-file SHA-256 digests for current and historical corpora against `corpus/manifest.json`, including every file in a per-article directory. For texts with an official source in `fetch_corpus.SPECS`, it also checks pinned body digests and source/version metadata and retains the civil-interpretation-specific checks;
-2. Runs the `scripts/tests/` unit test suite;
+2. Discovers Python tests under `scripts/tests/` once. CI distributes the same suite across workers.
 3. Runs offline sync checks `build_skeleton.py --check` and `sync_contributors.py --check`;
-4. Runs `scripts/test_*.py` extraction regression tests;
+4. Replays the labor and scheduling drafts against their saved evidence.
 5. Strips Lean comments and string literals and asserts zero `sorry`, `admit`, `native_decide`, or custom `axiom` declarations across all `.lean` files;
 6. Enumerates every source module under `CnLaw/` plus root `CnLaw.lean` and `Main.lean`, then builds explicit Lake targets so files absent from the root module's imports cannot be missed;
 7. Uses `CnLawNormVerify.Inventory`, Lean's native parser, and compiled declaration metadata to check for module-level `set_option maxRecDepth` commands and verify explicit public theorems, active `#print axioms` commands, and `SEMANTIC_FAULTS`, then runs `lake exe cnlaw-audit`;

@@ -142,7 +142,7 @@ SCOPES: dict[str, Scope] = {
         ),
         Scope(
             name="lean-tests",
-            coverage="Tests/**/*.lean, tests/fixtures/**/*.lean",
+            coverage="Tests/**/*.lean (legacy revisions: tests/fixtures/**/*.lean)",
             manifest=None,
             obligation="scripts/tests/test_creditor_revocation_deadline.py",
             reason=(
@@ -156,7 +156,7 @@ SCOPES: dict[str, Scope] = {
                 "scripts/tests/test_review_outputs.py builds the dependencies and checks "
                 "Tests/Semantics/ReviewOutputs.lean in the CI "
                 "regression suite; scripts/tests/test_review_proof_bindings.py copies "
-                "tests/fixtures/review-proof/CnLaw/Fixture.lean into a scratch repository. "
+                "Tests/Fixtures/review-proof/CnLaw/Fixture.lean into a scratch repository. "
                 "Tests/Judgments/PropertyOvercharge.lean is an executable replay documented in "
                 "the mapping docs but no CI step runs it."
             ),
@@ -406,7 +406,8 @@ def _classify_one(rel: str, advisory: bool) -> str | None:
         return "judgment-replay"
     if rel.startswith("results/") or rel.startswith("docs/research/interpretation-impact/"):
         return "research-artifact"
-    if rel.startswith("Tests/") or rel.startswith("tests/fixtures/"):
+    # Older pinned trees kept the review fixture under lowercase tests/.
+    if rel.startswith(("Tests/", "tests/fixtures/")):
         return "lean-tests"
     return None
 

@@ -638,7 +638,6 @@ def main(argv: list[str] | None = None) -> int:
         print("scripts/tests delegated to required isolated CI regression workers.")
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
-    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
     from draft_replay import render as render_draft, replay as replay_draft
 
     for directory in ("draft_labor", "draft_schedule"):

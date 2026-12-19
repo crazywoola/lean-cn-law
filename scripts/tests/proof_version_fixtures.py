@@ -7,6 +7,9 @@ import review_impact as impact
 import review_proof_version as proof
 
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[2] / "Tests/Fixtures/review-proof"
+
+
 def source(registration="registered", edition="2026-03-17", article=1):
     return dict(registration=registration, law="fixture-only", title="Synthetic test source", edition=edition,
                 article=article, suffix=0, paragraph="1", quotation="Fixture text")
@@ -46,7 +49,7 @@ class SyntheticIndex:
 
 
 def trusted_fixture(snapshot):
-    return proof.Evidence(snapshot, SyntheticIndex(), gaps=(), root=Path(__file__).resolve().parents[2] / "tests/fixtures/review-proof",
+    return proof.Evidence(snapshot, SyntheticIndex(), gaps=(), root=FIXTURE_ROOT,
                           origins={name:"CnLaw/Fixture.lean" for name in ("Example.main", "Example.support")})
 
 

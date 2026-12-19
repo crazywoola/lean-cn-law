@@ -121,6 +121,17 @@ class RepoInfraTests(unittest.TestCase):
             "topic PRs should leave both untouched at base and let post-merge sync-status.yml refresh them.",
         )
 
+    def test_tracked_paths_have_consistent_casing(self) -> None:
+        # Compare each prefix: Tests/a.lean and tests/b.lean collide only at the directory.
+        paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+        spellings = {}
+        for path in paths.decode("utf-8", "surrogateescape").rstrip("\0").split("\0"):
+            parts = path.split("/")
+            for end in range(1, len(parts) + 1):
+                prefix = "/".join(parts[:end])
+                original = spellings.setdefault(prefix.casefold(), prefix)
+                self.assertEqual(original, prefix, f"Conflicting casing: {original!r} and {prefix!r} in {path}")
+
     def test_all_tracked_text_files_committed_with_lf(self) -> None:
         listing = subprocess.run(
             ["git", "ls-files", "--eol", "-z"],
