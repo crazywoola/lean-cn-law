@@ -272,7 +272,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <a href="https://github.com/lawyerding" title="@lawyerding"><img src="https://avatars.githubusercontent.com/u/370571359?u=69d7adeea469af6ee673e088cba23dc7d2da224e&amp;v=4&amp;s=96" width="52" height="52" alt="@lawyerding" /></a>
   <a href="https://github.com/LianghongMo" title="@LianghongMo"><img src="https://avatars.githubusercontent.com/u/119024240?v=4&amp;s=96" width="52" height="52" alt="@LianghongMo" /></a>
   <a href="https://github.com/linbing110" title="@linbing110"><img src="https://avatars.githubusercontent.com/u/202642616?v=4&amp;s=96" width="52" height="52" alt="@linbing110" /></a>
-  <a href="https://github.com/LuckVd" title="@LuckVd"><img src="https://avatars.githubusercontent.com/u/37114923?v=4&amp;s=96" width="52" height="52" alt="@LuckVd" /></a>
+  <a href="https://github.com/LuckVd" title="@LuckVd"><img src="https://avatars.githubusercontent.com/u/37114923?u=91e53c66d33a4ac51ef4688545d66d8d33a76d91&amp;v=4&amp;s=96" width="52" height="52" alt="@LuckVd" /></a>
   <a href="https://github.com/Luminous50" title="@Luminous50"><img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="52" height="52" alt="@Luminous50" /></a>
   <a href="https://github.com/luwenkai1997" title="@luwenkai1997"><img src="https://avatars.githubusercontent.com/u/36141363?v=4&amp;s=96" width="52" height="52" alt="@luwenkai1997" /></a>
   <a href="https://github.com/maix00" title="@maix00"><img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="52" height="52" alt="@maix00" /></a>
@@ -283,7 +283,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <a href="https://github.com/myYangyunfan" title="@myYangyunfan"><img src="https://avatars.githubusercontent.com/u/285261534?v=4&amp;s=96" width="52" height="52" alt="@myYangyunfan" /></a>
   <a href="https://github.com/new-master" title="@new-master"><img src="https://avatars.githubusercontent.com/u/23660492?u=8a2d29631417bc633a76cb1bd56fc33f1918238f&amp;v=4&amp;s=96" width="52" height="52" alt="@new-master" /></a>
   <a href="https://github.com/Nimm0ny" title="@Nimm0ny"><img src="https://avatars.githubusercontent.com/u/256015767?v=4&amp;s=96" width="52" height="52" alt="@Nimm0ny" /></a>
-  <a href="https://github.com/Ningqifeng2026" title="@Ningqifeng2026"><img src="https://avatars.githubusercontent.com/u/318164941?u=8ac97522b4c7fde97688fd836b3fe80c06b95716&amp;v=4&amp;s=96" width="52" height="52" alt="@Ningqifeng2026" /></a>
+  <a href="https://github.com/Ningqifeng2026" title="@Ningqifeng2026"><img src="https://avatars.githubusercontent.com/u/318164941?v=4&amp;s=96" width="52" height="52" alt="@Ningqifeng2026" /></a>
   <a href="https://github.com/nintendomustdie" title="@nintendomustdie"><img src="https://avatars.githubusercontent.com/u/207826285?v=4&amp;s=96" width="52" height="52" alt="@nintendomustdie" /></a>
   <a href="https://github.com/panh99" title="@panh99"><img src="https://avatars.githubusercontent.com/u/134433891?v=4&amp;s=96" width="52" height="52" alt="@panh99" /></a>
   <a href="https://github.com/Penryn-wu" title="@Penryn-wu"><img src="https://avatars.githubusercontent.com/u/317384188?v=4&amp;s=96" width="52" height="52" alt="@Penryn-wu" /></a>
