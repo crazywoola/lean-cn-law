@@ -311,7 +311,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <a href="https://github.com/Trut2110" title="@Trut2110"><img src="https://avatars.githubusercontent.com/u/178450668?v=4&amp;s=96" width="52" height="52" alt="@Trut2110" /></a>
   <a href="https://github.com/vexpaer" title="@vexpaer"><img src="https://avatars.githubusercontent.com/u/57309907?u=d3853c894a65da5f03e6b0f3231fe89f401f0f98&amp;v=4&amp;s=96" width="52" height="52" alt="@vexpaer" /></a>
   <a href="https://github.com/viceversah90-commits" title="@viceversah90-commits"><img src="https://avatars.githubusercontent.com/u/293065612?v=4&amp;s=96" width="52" height="52" alt="@viceversah90-commits" /></a>
-  <a href="https://github.com/Vierblatt" title="@Vierblatt"><img src="https://avatars.githubusercontent.com/u/185149007?u=1b802dbf5bcdca309a5fbdf49bf731a6c15f0b3e&amp;v=4&amp;s=96" width="52" height="52" alt="@Vierblatt" /></a>
+  <a href="https://github.com/Vierblatt" title="@Vierblatt"><img src="https://avatars.githubusercontent.com/u/185149007?v=4&amp;s=96" width="52" height="52" alt="@Vierblatt" /></a>
   <a href="https://github.com/visail" title="@visail"><img src="https://avatars.githubusercontent.com/u/16912179?v=4&amp;s=96" width="52" height="52" alt="@visail" /></a>
   <a href="https://github.com/w1ndz321" title="@w1ndz321"><img src="https://avatars.githubusercontent.com/u/106135010?v=4&amp;s=96" width="52" height="52" alt="@w1ndz321" /></a>
   <a href="https://github.com/weartem13" title="@weartem13"><img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="52" height="52" alt="@weartem13" /></a>
