@@ -313,7 +313,7 @@ One commit, a single comment, a discussion reply, or a legal review counts—lis
   <a href="https://github.com/tongkeliu" title="@tongkeliu"><img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="52" height="52" alt="@tongkeliu" /></a>
   <a href="https://github.com/topologic007" title="@topologic007"><img src="https://avatars.githubusercontent.com/u/166348729?v=4&amp;s=96" width="52" height="52" alt="@topologic007" /></a>
   <a href="https://github.com/Trut2110" title="@Trut2110"><img src="https://avatars.githubusercontent.com/u/178450668?v=4&amp;s=96" width="52" height="52" alt="@Trut2110" /></a>
-  <a href="https://github.com/vexpaer" title="@vexpaer"><img src="https://avatars.githubusercontent.com/u/57309907?u=d3853c894a65da5f03e6b0f3231fe89f401f0f98&amp;v=4&amp;s=96" width="52" height="52" alt="@vexpaer" /></a>
+  <a href="https://github.com/vexpaer" title="@vexpaer"><img src="https://avatars.githubusercontent.com/u/57309907?v=4&amp;s=96" width="52" height="52" alt="@vexpaer" /></a>
   <a href="https://github.com/viceversah90-commits" title="@viceversah90-commits"><img src="https://avatars.githubusercontent.com/u/293065612?v=4&amp;s=96" width="52" height="52" alt="@viceversah90-commits" /></a>
   <a href="https://github.com/Vierblatt" title="@Vierblatt"><img src="https://avatars.githubusercontent.com/u/185149007?v=4&amp;s=96" width="52" height="52" alt="@Vierblatt" /></a>
   <a href="https://github.com/visail" title="@visail"><img src="https://avatars.githubusercontent.com/u/16912179?v=4&amp;s=96" width="52" height="52" alt="@visail" /></a>
